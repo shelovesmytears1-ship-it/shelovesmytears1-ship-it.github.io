@@ -1,6 +1,6 @@
 ---
 title: ScheduleHub
-tagline: Dedykowany silnik rezerwacji online dla usług — showcase architektury SaaS i wdrożenia w Polsce
+tagline: Выделенный движок онлайн-бронирования для услуг — витрина SaaS-архитектуры и внедрения в Польше
 niche: Services
 year: '2026'
 palette: VIBRANT-CORAL-INDIGO
@@ -24,7 +24,7 @@ technologies:
 role: 'projektowanie UX/UI · frontend SaaS · integracja kalendarza · mikromotion'
 region:
   - PL
-summary: Dedykowany system rezerwacji online dla salonów, autodetailingu i specjalistów w Polsce. W portfolio prezentowany jako pełny anglojęzyczny SaaS product showcase z interaktywnym wyborem slotów w 2 kliknięcia.
+summary: Система онлайн-бронирования для салонов, барбершопов, детейлинга и специалистов в Польше. В портфолио показана как полноценная англоязычная SaaS-витрина продукта с выбором слота в 2 клика.
 result: 'działający system rezerwacji: interaktywny wybór terminu, asystent AI i zerowy friction'
 stat:
   value: '2 kliknięcia'

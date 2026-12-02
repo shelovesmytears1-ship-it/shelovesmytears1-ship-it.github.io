@@ -18,6 +18,8 @@ const {
   currentPath = '',
 } = Astro.props;
 
+// Google обрывает description примерно на 160 символах — режем по слову.
+const desc = description.length > 160 ? `${description.slice(0, 157).replace(/\s+\S*$/, '')}…` : description;
 const c = getNewDirectionCopy(lang);
 const p = (path = '') => withBase(newDirectionPath(lang, path));
 
@@ -37,7 +39,7 @@ const nav = [
     <meta name="theme-color" content="#121315" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} — overflow</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

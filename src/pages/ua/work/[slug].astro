@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import StudioLayout from '../../../layouts/StudioLayout.astro';
 import CaseStudy from '../../../components/studio/CaseStudy.astro';
+import { getCaseOgImage } from '../../../data/caseHelpers';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
@@ -15,6 +16,6 @@ const { entry } = Astro.props;
 const lang = 'ua' as const;
 const d = entry.data;
 ---
-<StudioLayout title={`${d.title} — overflow`} description={d.translations?.ua?.summary ?? d.summary} lang={lang} current="work">
+<StudioLayout title={`${d.title} — overflow`} description={d.translations?.ua?.summary ?? d.summary} ogImage={getCaseOgImage(d.cover)} lang={lang} current="work">
   <CaseStudy lang={lang} entry={entry} />
 </StudioLayout>

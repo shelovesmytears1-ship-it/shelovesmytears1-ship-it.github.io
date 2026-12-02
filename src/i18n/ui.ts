@@ -909,7 +909,11 @@ export function localePath(path: string, lang: Lang): string {
 function stripPrefixes(currentPath: string): string {
   let p = currentPath;
   if (BASE && p.startsWith(BASE)) p = p.slice(BASE.length) || '/';
-  return p.replace(/^\/(en|ru|ua)(?=\/|$)/, '') || '/';
+  p = p.replace(/^\/(en|ru|ua)(?=\/|$)/, '') || '/';
+  // PL-страница 404 лежит в /404.html (так требует GitHub Pages), поэтому
+  // ссылка на /404/ снова отдаёт 404. Переключатель языка с неё ведёт на главную.
+  if (/^\/404(\/|$)/.test(p)) p = '/';
+  return p;
 }
 
 /** Build language alternates for the language switcher in nav */

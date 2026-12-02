@@ -1,6 +1,6 @@
 ---
 title: Denty
-tagline: Nowoczesny system operacyjny dla klinik stomatologicznych (Sunbeam Practice OS)
+tagline: Современная Practice OS для стоматологических клиник (Sunbeam Practice OS)
 niche: B2B SaaS
 year: '2026'
 palette: PL-CLINICAL-DAYLIGHT
@@ -23,7 +23,7 @@ technologies:
   - Web APIs
 region:
   - PL
-summary: System operacyjny dla nowoczesnych klinik stomatologicznych. Architektura Sunbeam, interaktywny diagram 3D, autopilot SMS ratujący puste okienka i kalkulator rentowności foteli.
+summary: Операционная система для стоматологических клиник. Архитектура Sunbeam, интерактивная 3D-схема, SMS-автопилот и калькулятор рентабельности кресла.
 order: 99
 concept: true
 translations:

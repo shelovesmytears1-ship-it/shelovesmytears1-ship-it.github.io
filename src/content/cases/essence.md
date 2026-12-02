@@ -34,7 +34,7 @@ translations:
     result: 'Lokalny advisor zbiera trzy preferencje i układa role MYCIE, SERUM oraz KREM w rytuał z dwóch lub trzech kroków.'
     body: |
       ## Demo Essence
-      [Otwórz demo Essence](/essence/index.html)
+      [Otwórz demo Essence](/essence/)
 
       ## Koncepcja i kierunek
 
@@ -53,7 +53,7 @@ translations:
     result: 'The local advisor gathers three preferences and shows MYCIE, SERUM and KREM in a two- or three-step sequence.'
     body: |
       ## Essence demo
-      [Open the Essence demo](/essence/index.html)
+      [Open the Essence demo](/essence/)
 
       ## Concept and direction
 
@@ -72,7 +72,7 @@ translations:
     result: 'Локальний advisor збирає три вподобання й показує послідовність MYCIE, SERUM і KREM для ритуалу з двох або трьох кроків.'
     body: |
       ## Демо Essence
-      [Відкрити демо Essence](/essence/index.html)
+      [Відкрити демо Essence](/essence/)
 
       ## Концепція та напрям
 
@@ -88,7 +88,7 @@ translations:
 ---
 
 ## Демо Essence
-[Открыть демо Essence](/essence/index.html)
+[Открыть демо Essence](/essence/)
 
 ## Концепция и направление
 

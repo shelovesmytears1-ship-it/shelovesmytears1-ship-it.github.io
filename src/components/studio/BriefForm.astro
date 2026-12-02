@@ -50,6 +50,14 @@ const dict = {
     blik: 'BLIK na numer: +48 501 391 291 (lub przelew tradycyjny)',
     waBtn: 'Napisz na WhatsApp i potwierdź start →',
     waIntro: 'Cześć Daniil! Wypełniłem formularz wdrożeniowy na stronie Overflow Web.',
+    sending: 'Wysyłam zgłoszenie…',
+    failTitle: 'Nie udało się wysłać zgłoszenia',
+    failLead: 'Dane nie dotarły do mnie — nie chcę zgubić Twojego briefu. Kliknij przycisk poniżej: otworzy się WhatsApp z gotową wiadomością, wystarczy ją wysłać.',
+    mailBtn: 'Wyślij e-mailem',
+    privacyNote: 'Wysyłając formularz, przekazujesz dane z formularza w celu odpowiedzi na zapytanie. Szczegóły:',
+    consentPre: 'Akceptuję',
+    consentLink: 'Politykę prywatności',
+    consentPost: 'i wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na to zgłoszenie.',
   },
   ru: {
     metaGhost: 'СТАРТ',
@@ -93,6 +101,14 @@ const dict = {
     blik: 'BLIK на номер: +48 501 391 291 (или банковский перевод)',
     waBtn: 'Написать в WhatsApp и подтвердить старт →',
     waIntro: 'Привет Daniil! Я заполнил бриф на сайте Overflow Web.',
+    sending: 'Отправляю заявку…',
+    failTitle: 'Не удалось отправить заявку',
+    failLead: 'Данные до меня не дошли — не хочу потерять твой бриф. Нажми кнопку ниже: откроется WhatsApp с готовым сообщением, его нужно просто отправить.',
+    mailBtn: 'Отправить на email',
+    privacyNote: 'Отправляя форму, ты передаёшь данные для ответа на запрос. Подробнее:',
+    consentPre: 'Принимаю',
+    consentLink: 'Политику конфиденциальности',
+    consentPost: 'и согласен на обработку моих данных, чтобы я получил ответ на эту заявку.',
   },
   en: {
     metaGhost: 'START',
@@ -136,6 +152,14 @@ const dict = {
     blik: 'BLIK to number: +48 501 391 291 (or bank transfer)',
     waBtn: 'Open WhatsApp to confirm start →',
     waIntro: 'Hi Daniil! I filled in the project brief on Overflow Web.',
+    sending: 'Sending…',
+    failTitle: "The form didn't go through",
+    failLead: "Your data did not reach me, and I don't want to lose your brief. Tap the button below: WhatsApp opens with the message ready — just hit send.",
+    mailBtn: 'Send by email',
+    privacyNote: 'By submitting, you share the form data so I can reply to your enquiry. Details:',
+    consentPre: 'I accept the',
+    consentLink: 'Privacy Policy',
+    consentPost: 'and consent to my data being processed so that you can reply to this enquiry.',
   },
   ua: {
     metaGhost: 'СТАРТ',
@@ -179,10 +203,19 @@ const dict = {
     blik: 'BLIK на номер: +48 501 391 291 (або банківський переказ)',
     waBtn: 'Написати у WhatsApp і підтвердити старт →',
     waIntro: 'Привіт Daniil! Я заповнив бриф на сайті Overflow Web.',
+    sending: 'Надсилаю заявку…',
+    failTitle: 'Не вдалося надіслати заявку',
+    failLead: 'Дані до мене не дійшли — не хочу загубити ваш бриф. Натисніть кнопку нижче: відкриється WhatsApp із готовим повідомленням, його треба просто надіслати.',
+    mailBtn: 'Надіслати на email',
+    privacyNote: 'Надсилаючи форму, ви передаєте дані для відповіді на запит. Деталі:',
+    consentPre: 'Приймаю',
+    consentLink: 'Політику конфіденційності',
+    consentPost: 'і погоджуюсь на обробку моїх даних, щоб я отримав відповідь на цю заявку.',
   },
 };
 
 const t = dict[lang] || dict.pl;
+const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
 ---
 
 <section class="page-hero wrap">
@@ -194,7 +227,7 @@ const t = dict[lang] || dict.pl;
 
 <section class="sec wrap" style="max-width: 860px; margin-inline: auto;">
   <div class="brief-card">
-    <form id="brief-form" class="brief-form" data-intro={t.waIntro} data-lang={lang}>
+    <form id="brief-form" class="brief-form" data-intro={t.waIntro} data-lang={lang} data-sending={t.sending}>
       <input type="text" name="bot-field" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off" />
       <!-- Sekcja 1: Dane firmy -->
       <div class="brief-group">
@@ -258,12 +291,35 @@ const t = dict[lang] || dict.pl;
           <input type="checkbox" id="b-terms" name="terms" required />
           <span><strong>{t.checkbox}</strong></span>
         </label>
+
+        <label class="b-checkbox b-consent">
+          <input type="checkbox" id="b-consent" name="consent" required />
+          <span>{t.consentPre} <a href={privacyHref}>{t.consentLink}</a> {t.consentPost}</span>
+        </label>
       </div>
 
       <button type="submit" class="btn magnetic b-submit" data-cursor>
         <span class="btn-text">{t.submit}</span>
       </button>
+
+      <p class="b-privacy">
+        {t.privacyNote} <a href={privacyHref}>{lang === 'pl' ? 'Polityka prywatności' : lang === 'ru' ? 'Политика конфиденциальности' : lang === 'en' ? 'Privacy Policy' : 'Політика конфіденційності'}</a>
+      </p>
     </form>
+
+    <!-- Ekran „nie udało się wysłać” — zamiast fałszywego „sukces” -->
+    <div id="brief-handoff" class="brief-success" hidden role="alert" aria-live="assertive" tabindex="-1">
+      <div class="success-icon" aria-hidden="true">!</div>
+      <h2 class="disp">{t.failTitle}</h2>
+      <p class="success-lead">{t.failLead}</p>
+
+      <a id="wa-fail-btn" href="#" target="_blank" rel="noopener" class="btn magnetic" style="margin-top: 2rem;">
+        <span class="btn-text">{t.waBtn}</span>
+      </a>
+      <p class="b-privacy" style="margin-top: 1rem;">
+        <a id="mail-fail-btn" href="mailto:overflow.web1@gmail.com">{t.mailBtn}</a>
+      </p>
+    </div>
 
     <!-- Ekran sukcesu -->
     <div id="brief-success" class="brief-success" hidden role="status" aria-live="polite" tabindex="-1">
@@ -465,15 +521,45 @@ const t = dict[lang] || dict.pl;
     border-radius: 8px;
     border: 1px solid var(--line);
   }
+  .b-privacy {
+    margin-top: 1rem;
+    font-family: var(--mono), monospace;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .b-privacy a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .b-consent span,
+  .b-consent a {
+    font-weight: 400;
+  }
+  .b-consent a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 </style>
 
 <script>
+  import { sendLead } from '../../lib/leads';
+
   const form = document.getElementById('brief-form') as HTMLFormElement;
   const success = document.getElementById('brief-success');
+  const handoff = document.getElementById('brief-handoff');
   const payName = document.getElementById('pay-name');
   const waBtn = document.getElementById('wa-confirm-btn') as HTMLAnchorElement;
+  const waFailBtn = document.getElementById('wa-fail-btn') as HTMLAnchorElement;
+  const mailFailBtn = document.getElementById('mail-fail-btn') as HTMLAnchorElement;
+  const submitBtn = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const submitLabel = submitBtn?.querySelector<HTMLElement>('.btn-text');
+  const submitText = submitLabel?.textContent || '';
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
     if (fd.get('bot-field')) return;
@@ -488,32 +574,20 @@ const t = dict[lang] || dict.pl;
     const waIntro = form.dataset.intro || 'Cześć Daniil!';
     const curLang = form.dataset.lang || 'pl';
 
-    // Send submission directly to Telegram Bot (@qweqweqweqqq_bot)
-    try {
-      const tgText = `🔥 <b>NOWE ZGŁOSZENIE / BRIEF (1 490 zł) [${curLang.toUpperCase()}]</b>\n\n` +
-        `👤 <b>Klient / Firma:</b> ${name}\n` +
-        `📞 <b>Telefon:</b> ${phone}\n` +
-        `✉️ <b>E-mail:</b> ${email}\n` +
-        `📍 <b>Miasto:</b> ${city}\n\n` +
-        `🛠 <b>Usługi i cennik:</b>\n${services}\n\n` +
-        (certs ? `📜 <b>Certyfikaty:</b> ${certs}\n` : '') +
-        (domain ? `🌐 <b>Domena:</b> ${domain}\n` : '') +
-        (photos ? `📸 <b>Zdjęcia/Logo:</b> ${photos}\n` : '') +
-        `\n✅ <b>Warunki umowy 50/50:</b> Zaakceptowano (1 490 zł, zadatek 745 zł)`;
+    // Заявка уходит на собственный эндпоинт (PUBLIC_LEADS_ENDPOINT).
+    // Токены мессенджеров в браузере не держим: бандл публичный.
+    const tgText = `🔥 <b>NOWE ZGŁOSZENIE / BRIEF (1 490 zł) [${curLang.toUpperCase()}]</b>\n\n` +
+      `👤 <b>Klient / Firma:</b> ${name}\n` +
+      `📞 <b>Telefon:</b> ${phone}\n` +
+      `✉️ <b>E-mail:</b> ${email}\n` +
+      `📍 <b>Miasto:</b> ${city}\n\n` +
+      `🛠 <b>Usługi i cennik:</b>\n${services}\n\n` +
+      (certs ? `📜 <b>Certyfikaty:</b> ${certs}\n` : '') +
+      (domain ? `🌐 <b>Domena:</b> ${domain}\n` : '') +
+      (photos ? `📸 <b>Zdjęcia/Logo:</b> ${photos}\n` : '') +
+      `\n✅ <b>Warunki umowy 50/50:</b> Zaakceptowano (1 490 zł, zadatek 745 zł)`;
 
-      fetch('https://api.telegram.org/bot9268064724:AAFb0yXWLH2DmssGfsCbW_bibew0NoJ_Lws/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: '1327146718',
-          text: tgText,
-          parse_mode: 'HTML',
-        }),
-      }).catch(() => {});
-    } catch {}
-
-    // Update success screen
-    if (payName) payName.textContent = name;
+    const plainText = tgText.replace(/<\/?b>/g, '');
 
     // Format WhatsApp message
     const msg = `${waIntro}\n\n` +
@@ -527,14 +601,32 @@ const t = dict[lang] || dict.pl;
       (photos ? `*Zdjęcia/Logo:* ${photos}\n` : '') +
       `\n*Akceptuję warunki umowy (1 490 zł, 50% zadatku na start).* Czekam na potwierdzenie startu!`;
 
-    if (waBtn) {
-      waBtn.href = `https://wa.me/48501391291?text=${encodeURIComponent(msg)}`;
-    }
+    const waHref = `https://wa.me/48501391291?text=${encodeURIComponent(msg)}`;
+    const mailHref = `mailto:overflow.web1@gmail.com?subject=${encodeURIComponent('Brief: ' + name)}&body=${encodeURIComponent(plainText)}`;
+
+    if (waBtn) waBtn.href = waHref;
+    if (waFailBtn) waFailBtn.href = waHref;
+    if (mailFailBtn) mailFailBtn.href = mailHref;
+    if (payName) payName.textContent = name;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = form.dataset.sending || '…';
+
+    const delivered = await sendLead({ kind: 'brief', lang: curLang, text: tgText, name, email, phone });
+
+    if (submitBtn) submitBtn.disabled = false;
+    if (submitLabel) submitLabel.textContent = submitText;
 
     form.style.display = 'none';
-    if (success) {
-      success.hidden = false;
-      success.focus({ preventScroll: true });
+
+    // Показываем тот экран, который соответствует реальности:
+    // «успех» — только если заявка действительно ушла.
+    const screen = delivered ? success : handoff;
+    const other = delivered ? handoff : success;
+    if (other) other.hidden = true;
+    if (screen) {
+      screen.hidden = false;
+      screen.focus({ preventScroll: true });
     }
     window.scrollTo({ top: 100, behavior: 'smooth' });
   });

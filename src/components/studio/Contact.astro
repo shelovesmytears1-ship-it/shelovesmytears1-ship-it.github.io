@@ -10,6 +10,17 @@ const ct = c.contact;
 const successTitle = { pl: 'Brief wysłany.', ru: 'Бриф отправлен.', en: 'Brief sent.', ua: 'Бриф надіслано.' }[lang];
 const successBody  = { pl: 'Odpiszę w ciągu 24 godzin w dni robocze.', ru: 'Отвечу в течение 24 часов в рабочие дни.', en: "I'll reply within 24 hours on business days.", ua: 'Відповім протягом 24 годин у робочі дні.' }[lang];
 const errorMsg     = { pl: 'Coś poszło nie tak. Napisz bezpośrednio.', ru: 'Что-то пошло не так. Напишите напрямую.', en: 'Something went wrong. Please write directly.', ua: 'Щось пішло не так. Напишіть напряму.' }[lang];
+
+// Consent is a separate checkbox now, not a silent assumption under the button.
+const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
+const consentPre = { pl: 'Akceptuję', ru: 'Принимаю', en: 'I accept the', ua: 'Приймаю' }[lang];
+const consentLink = { pl: 'Politykę prywatności', ru: 'Политику конфиденциальности', en: 'Privacy Policy', ua: 'Політику конфіденційності' }[lang];
+const consentPost = {
+  pl: 'i wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.',
+  ru: 'и согласен на обработку моих данных, чтобы я получил ответ на сообщение.',
+  en: 'and consent to my data being processed so that I can get a reply.',
+  ua: 'і погоджуюсь на обробку моїх даних, щоб я отримав відповідь на повідомлення.',
+}[lang];
 ---
 
 <section class="page-hero wrap">
@@ -30,6 +41,10 @@ const errorMsg     = { pl: 'Coś poszło nie tak. Napisz bezpośrednio.', ru: '�
         <select id="c-type" name="type">{ct.options.map((o) => (<option>{o}</option>))}</select>
       </label>
       <label class="c-field" for="c-message"><span>{ct.message}</span><textarea id="c-message" name="message" rows="4" placeholder={ct.messagePlaceholder} required></textarea></label>
+      <label class="c-consent">
+        <input type="checkbox" name="consent" required />
+        <span>{consentPre} <a href={privacyHref}>{consentLink}</a> {consentPost}</span>
+      </label>
       <button class="btn magnetic" type="submit" data-cursor><span class="btn-text">{ct.submit} →</span></button>
       <p class="c-error" id="c-form-error" hidden>{errorMsg}</p>
     </form>
@@ -51,6 +66,8 @@ const errorMsg     = { pl: 'Coś poszło nie tak. Napisz bezpośrednio.', ru: '�
 </section>
 
 <script>
+  import { sendLead } from '../../lib/leads';
+
   const form = document.getElementById('c-contact-form') as HTMLFormElement | null;
   const success = document.getElementById('c-contact-success') as HTMLElement | null;
   const errorEl = document.getElementById('c-form-error') as HTMLElement | null;
@@ -61,37 +78,35 @@ const errorMsg     = { pl: 'Coś poszło nie tak. Napisz bezpośrednio.', ru: '�
     if (btn) btn.disabled = true;
     if (errorEl) errorEl.hidden = true;
 
-    try {
-      const fd = new FormData(form!);
-      if (fd.get('bot-field')) return;
-      const cName = fd.get('name') || '';
-      const cChannel = fd.get('channel') || '';
-      const cType = fd.get('type') || '';
-      const cMsg = fd.get('message') || '';
+    const fd = new FormData(form!);
+    if (fd.get('bot-field')) return;
+    const cName = String(fd.get('name') || '');
+    const cChannel = String(fd.get('channel') || '');
+    const cType = String(fd.get('type') || '');
+    const cMsg = String(fd.get('message') || '');
 
-      const tgText = `⚡ <b>NOWE ZAPYTANIE ZE STRONY</b>\n\n` +
-        `👤 <b>Imię:</b> ${cName}\n` +
-        `📞 <b>Kontakt:</b> ${cChannel}\n` +
-        `🎯 <b>Typ projektu:</b> ${cType}\n\n` +
-        `💬 <b>Wiadomość:</b>\n${cMsg}`;
+    const tgText = `⚡ <b>NOWE ZAPYTANIE ZE STRONY</b>\n\n` +
+      `👤 <b>Imię:</b> ${cName}\n` +
+      `📞 <b>Kontakt:</b> ${cChannel}\n` +
+      `🎯 <b>Typ projektu:</b> ${cType}\n\n` +
+      `💬 <b>Wiadomość:</b>\n${cMsg}`;
 
-      await fetch('https://api.telegram.org/bot9268064724:AAFb0yXWLH2DmssGfsCbW_bibew0NoJ_Lws/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: '1327146718',
-          text: tgText,
-          parse_mode: 'HTML',
-        }),
-      });
-      if (form) form.hidden = true;
-      if (success) {
-        success.hidden = false;
-        success.focus({ preventScroll: true });
+    const delivered = await sendLead({ kind: 'contact', lang: document.documentElement.lang || 'pl', text: tgText, name: cName });
+
+    if (!delivered) {
+      // Не врём про успех: данные не ушли.
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = 'Nie udało się wysłać wiadomości. Napisz proszę bezpośrednio: overflow.web1@gmail.com lub @overflowweb w Telegramie.';
       }
-    } catch {
-      if (errorEl) errorEl.hidden = false;
       if (btn) btn.disabled = false;
+      return;
+    }
+
+    if (form) form.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.focus({ preventScroll: true });
     }
   });
 </script>
@@ -110,6 +125,9 @@ const errorMsg     = { pl: 'Coś poszło nie tak. Napisz bezpośrednio.', ru: '�
     outline-offset:2px;
   }
   .c-form .btn{align-self:flex-start;margin-top:.5rem;}
+  .c-consent{display:flex;gap:.6rem;align-items:flex-start;font-family:var(--mono),monospace;font-size:.74rem;line-height:1.6;color:var(--muted);}
+  .c-consent input{margin-top:.2rem;width:1rem;height:1rem;accent-color:var(--accent);flex:none;}
+  .c-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
   .c-error{color:var(--accent);font-size:.85rem;margin-top:.5rem;}
   .c-success{display:flex;flex-direction:column;gap:1rem;padding:2.5rem 0;}
   .c-success__icon{font-size:2.5rem;color:var(--accent);}

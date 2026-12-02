@@ -1,0 +1,6 @@
+{
+  "name": "overflow-leads-endpoint",
+  "private": true,
+  "type": "module",
+  "description": "Приёмник заявок overflow-web.pl: браузер -> эта функция -> Telegram. Токен бота только в переменных Vercel."
+}

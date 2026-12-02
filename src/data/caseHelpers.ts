@@ -27,7 +27,7 @@ export function getCaseDemoFolder(slug: string): string {
 /**
  * Computes the URL for opening the project / live demo.
  * In dev mode (import.meta.env.DEV) OR for any internal showcase (overflow-web.pl),
- * routes directly to the local demo file: /${folder}/index.html.
+ * routes directly to the local demo folder: /${folder}/ (index.html отдаёт и Pages, и dev-сервер).
  * This guarantees local testing on localhost stays local.
  */
 export function getProjectUrl(entry: { slug: string; data: { siteUrl?: string } }, lang: Lang = 'pl'): string {
@@ -37,7 +37,7 @@ export function getProjectUrl(entry: { slug: string; data: { siteUrl?: string } 
 
   if (entry.slug === 'edtech') {
     const target = isDev ? 'http://127.0.0.1:4173/' : siteUrl;
-    if (!target) return withBase(`/${folder}/index.html`);
+    if (!target) return withBase(`/${folder}/`);
     const locale = lang === 'en' || lang === 'ru' ? lang : 'pl';
     return `${target}${target.includes('?') ? '&' : '?'}lang=${locale}`;
   }
@@ -45,7 +45,7 @@ export function getProjectUrl(entry: { slug: string; data: { siteUrl?: string } 
   const isInternal = !siteUrl || siteUrl.includes('overflow-web.pl');
 
   if (isDev || isInternal) {
-    return withBase(`/${folder}/index.html`);
+    return withBase(`/${folder}/`);
   }
 
   return siteUrl;
@@ -113,4 +113,14 @@ export function nicheSlug(niche: string): string {
     'Multipage':        'multipage',
   };
   return map[niche] || 'other';
+}
+
+/**
+ * Kартинка для превью в соцсетях: берём обложку кейса, предпочитая .jpg
+ * (его едят все краулеры), иначе .webp.
+ */
+export function getCaseOgImage(cover?: string): string | undefined {
+  if (!cover) return undefined;
+  const base = cover.replace(/\.(jpe?g|webp|png)$/i, '');
+  return `${base}.jpg`;
 }

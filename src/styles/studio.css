@@ -589,7 +589,7 @@ body:has(.hdr:hover) .work-preview-btn{opacity:0!important;visibility:hidden!imp
 .ftr-mail:hover::after{transform:scaleX(1);}
 .ftr-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-top:.5rem;}
 .ftr-col{display:flex;flex-direction:column;gap:.85rem;}
-.ftr-col-label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:.7;margin-bottom:.3rem;}
+.ftr-col-label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
 .ftr-col a{display:inline-flex;align-items:center;gap:.45rem;width:fit-content;min-height:30px;font-size:.94rem;
   text-transform:none;letter-spacing:.01em;color:var(--ink);transition:color .25s,transform .35s cubic-bezier(.22,1.4,.36,1);}
 .ftr-col a:hover{color:var(--accent);transform:translateX(4px);}

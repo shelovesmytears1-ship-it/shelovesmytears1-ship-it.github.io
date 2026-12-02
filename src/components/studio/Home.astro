@@ -103,15 +103,15 @@ const verbsSrText = verbsSrByLang[lang] ?? verbsSrByLang.en;
       <div class="hero-scroll"><span class="dotline"></span> {c.home.introMeta}</div>
       <div class="hero-meta">
         <div class="hero-meta-col">
-          <h3 class="hero-meta-label">{hm.services}</h3>
+          <p class="hero-meta-label">{hm.services}</p>
           <ul>{c.home.facts.map((f) => (<li>{f}</li>))}</ul>
         </div>
         <div class="hero-meta-col">
-          <h3 class="hero-meta-label">{c.about.stackMeta}</h3>
+          <p class="hero-meta-label">{c.about.stackMeta}</p>
           <ul>{c.about.stack.slice(0, 3).map((s) => (<li>{s.value}</li>))}</ul>
         </div>
         <div class="hero-meta-col">
-          <h3 class="hero-meta-label">{hm.location}</h3>
+          <p class="hero-meta-label">{hm.location}</p>
           <ul>
             <li>{c.home.location}</li>
             <li data-clock data-label="">—</li>
@@ -156,7 +156,6 @@ const verbsSrText = verbsSrByLang[lang] ?? verbsSrByLang.en;
       <a
         class="gallery-mobile-card"
         href={project.href}
-        aria-label={`${project.title}, ${i + 1} / ${galleryItems.length}`}
       >
         <span class="project-frame-chrome" aria-hidden="true">
           <span class="project-frame-dots"><i></i><i></i><i></i></span>

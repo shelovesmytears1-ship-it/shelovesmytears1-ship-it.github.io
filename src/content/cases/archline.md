@@ -1,6 +1,6 @@
 ---
 title: ARCHLINE
-tagline: Architektura wnętrz i realizacje pod klucz — estetyka Norm Architects, 5 odbiorów technicznych i kosztorys
+tagline: Архитектура интерьеров под ключ — эстетика Norm Architects, 5 технических приёмок и калькулятор сметы
 niche: Services
 year: '2026'
 palette: WARM-PARCHMENT-OAK
@@ -22,13 +22,13 @@ technologies:
   - JavaScript
 region:
   - PL
-summary: Studio architektury wnętrz i realizacji pod klucz w estetyce Norm Architects. Pergaminowe tło #F5F1E5, dąb wędzony, trawertyn, interaktywny suwak Przed/Po, 5 faz odbiorów technicznych oraz precyzyjny kalkulator budżetu.
+summary: "Студия архитектуры интерьеров под ключ в каноне Norm Architects: пергаментный фон, копчёный дуб, травертин, слайдер До/После, 5 этапов приёмки и калькулятор бюджета."
 order: 99
 concept: true
 translations:
   pl:
     tagline: Architektura wnętrz i realizacje pod klucz — estetyka Norm Architects, 5 odbiorów technicznych i kosztorys
-    summary: Studio architektury wnętrz i realizacji pod klucz w estetyce Norm Architects. Pergaminowe tło #F5F1E5, dąb wędzony, trawertyn, interaktywny suwak Przed/Po, 5 faz odbiorów technicznych oraz precyzyjny kalkulator budżetu.
+    summary: "Studio architektury wnętrz i realizacji pod klucz w estetyce Norm Architects. Pergaminowe tło #F5F1E5, dąb wędzony, trawertyn, interaktywny suwak Przed/Po, 5 faz odbiorów technicznych oraz precyzyjny kalkulator budżetu."
     body: |
       ## Kontekst
 
@@ -46,7 +46,7 @@ translations:
       Strona na czystym HTML/CSS i natywnym JS (Zero-Lag scroll, bez obciążających bibliotek wheel-jacking). Projekt pozycjonuje ARCHLINE jako lidera cichego luksusu w Warszawie i Trójmieście, budując zaufanie inwestora jeszcze przed wejściem na budowę.
   en:
     tagline: Interior architecture & turnkey realization — Norm Architects aesthetic, 5 technical gates & budget calculator
-    summary: Interior architecture and turnkey realization studio following the Norm Architects aesthetic. Unbleached parchment ground #F5F1E5, smoked oak, travertine, interactive Before/After slider, 5 engineering gates, and transparent budget calculator.
+    summary: "Interior architecture and turnkey realization studio following the Norm Architects aesthetic. Unbleached parchment ground #F5F1E5, smoked oak, travertine, interactive Before/After slider, 5 engineering gates, and transparent budget calculator."
     body: |
       ## Context
 
@@ -64,7 +64,7 @@ translations:
       Pure lightweight HTML/CSS with native vanilla JS (zero-lag scroll, no wheel hijacking). A digital monograph that conveys authority, quiet luxury, and engineering precision for private clients in Warsaw and Sopot.
   ua:
     tagline: Архітектура інтер'єру та реалізація під ключ — естетика Norm Architects, 5 технічних оглядів та кошторис
-    summary: Студія архітектури інтер'єру та ремонту під ключ в естетиці Norm Architects. Пергаментне тло #F5F1E5, копчений дуб, травертин, інтерактивний слайдер До/Після, 5 інженерних фаз і точний калькулятор бюджету.
+    summary: "Студія архітектури інтер'єру та ремонту під ключ в естетиці Norm Architects. Пергаментне тло #F5F1E5, копчений дуб, травертин, інтерактивний слайдер До/Після, 5 інженерних фаз і точний калькулятор бюджету."
     body: |
       ## Контекст
 

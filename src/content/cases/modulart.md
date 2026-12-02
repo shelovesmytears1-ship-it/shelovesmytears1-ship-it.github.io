@@ -1,6 +1,6 @@
 ---
 title: ModulArt
-tagline: Architektura domów modułowych z litego drewna CLT — Koto Design × Prefab Architecture
+tagline: Архитектура модульных домов из массива CLT — Koto Design × Prefab Architecture
 niche: Architecture
 year: '2026'
 palette: NORDIC-TIMBER-CLT
@@ -23,7 +23,7 @@ technologies:
   - SVG
 region:
   - PL
-summary: Całoroczne skandynawskie domy modułowe z drewna CLT opalanego Shou Sugi Ban. Prefabrykacja w hali w 8 tygodni, montaż na działce w 96 godzin.
+summary: Всесезонные скандинавские модульные дома из CLT-бруса, обожжённого по технике Shou Sugi Ban. Заводская сборка за 8 недель, монтаж на участке за 96 часов.
 result: architektura premium i fabryczna precyzja zamiast prowizorycznych kontenerów
 order: 99
 concept: true

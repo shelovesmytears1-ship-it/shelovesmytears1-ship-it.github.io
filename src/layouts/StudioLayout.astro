@@ -15,9 +15,15 @@ interface Props {
   lang?: Lang;
   current?: 'work' | 'method' | 'about' | 'contact';
   variant?: PortfolioVariant;
+  /** 'noindex, follow' для дублей: страница есть, но в поиск просим не тащить. */
+  robots?: string;
+  /** Перебивает self-canonical, когда страница — копия другой (например /form/ = /brief/). */
+  canonicalHref?: string;
+  /** Картинка для превью в соцсетях (по умолчанию — общая og-default). */
+  ogImage?: string;
 }
 
-const { title, description, lang = 'pl', current, variant = 'studio' } = Astro.props;
+const { title, description, lang = 'pl', current, variant = 'studio', robots, canonicalHref, ogImage } = Astro.props;
 const c = getNewDirectionCopy(lang);
 const htmlLang = lang === 'ua' ? 'uk' : lang;
 const segment = variant === 'studio' ? '' : `/${variant}`;
@@ -28,7 +34,10 @@ const p = (slug: string) => `${root}/${slug}/`;
 
 // Every direction is available in PL, RU, EN and UA. Keep the visitor on
 // the equivalent page when they switch language, including a case study.
-const bare = Astro.url.pathname.replace(/^\/(en|ru|ua)(?=\/|$)/, '') || '/';
+let bare = Astro.url.pathname.replace(/^\/(en|ru|ua)(?=\/|$)/, '') || '/';
+// На 404 нет локализованных копий: переключатель языка должен вести на главную,
+// а не на /ru/404/ (которая снова 404).
+if (/^404(\/|$)/.test(bare.replace(/^\/+/, ''))) bare = '/';
 const localizedHref = (code: Lang) => {
   if (code === 'pl') return bare;
   return bare === '/' ? `/${code}/` : `/${code}${bare}`;
@@ -44,10 +53,13 @@ const locales: { code: Lang; label: string; href: string }[] = [
   { code: 'ua', label: 'UA', href: localizedHref('ua') },
 ];
 
-const desc = description ?? c.layout.footer;
+// Google обрывает description примерно на 160 символах, поэтому режем по слову,
+// а не средь фразы: в сниппете читается полная мысль.
+const rawDesc = description ?? c.layout.footer;
+const desc = rawDesc.length > 160 ? `${rawDesc.slice(0, 157).replace(/\s+\S*$/, '')}…` : rawDesc;
 const site = 'https://overflow-web.pl';
-const canonical = new URL(Astro.url.pathname, site).href;
-const socialImage = new URL('/og-default.jpg', site).href;
+const canonical = canonicalHref ?? new URL(Astro.url.pathname, site).href;
+const socialImage = new URL(ogImage ?? '/og-default.jpg', site).href;
 const themeColor = variant === 'dark' ? '#0e0f12' : variant === 'editorial' ? '#f1ece2' : '#f4f2ec';
 const ogLocale = lang === 'ru' ? 'ru_RU' : 'pl_PL';
 const adaptiveTheme = variant === 'studio';
@@ -82,6 +94,7 @@ const menuLabel = menuLabels[lang];
     <title>{title}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
+    {(robots || variant !== 'studio') && <meta name="robots" content={robots || 'noindex, follow'} />}
     {locales.map((locale) => (
       <link rel="alternate" hreflang={locale.code === 'ua' ? 'uk' : locale.code} href={site + locale.href} />
     ))}
@@ -94,7 +107,7 @@ const menuLabel = menuLabels[lang];
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="overflow — frontend development for business" />
+    <meta property="og:image:alt" content={ogImage ? `${title} — overflow` : 'overflow — frontend development for business'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={desc} />

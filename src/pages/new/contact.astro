@@ -18,6 +18,15 @@ const errorMessage = {
   en: 'Could not send. Please write directly via Telegram or email.',
   ua: 'Не вдалося надіслати. Напишіть напряму в Telegram або на email.',
 }[lang];
+const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
+const consentPre = { pl: 'Akceptuję', ru: 'Принимаю', en: 'I accept the', ua: 'Приймаю' }[lang];
+const consentLink = { pl: 'Politykę prywatności', ru: 'Политику конфиденциальности', en: 'Privacy Policy', ua: 'Політику конфіденційності' }[lang];
+const consentPost = {
+  pl: 'i wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.',
+  ru: 'и согласен на обработку моих данных, чтобы я получил ответ на сообщение.',
+  en: 'and consent to my data being processed so that I can get a reply.',
+  ua: 'і погоджуюсь на обробку моїх даних, щоб я отримав відповідь на повідомлення.',
+}[lang];
 ---
 
 <NewDirectionLayout title={c.layout.nav.contact} description={c.contact.lede} current="contact" lang={lang} currentPath="contact">
@@ -53,6 +62,10 @@ const errorMessage = {
         <span>{c.contact.message}</span>
         <textarea name="message" rows="6" required placeholder={c.contact.messagePlaceholder}></textarea>
       </label>
+      <label class="brief-consent">
+        <input type="checkbox" name="consent" required />
+        <span>{consentPre} <a href={privacyHref}>{consentLink}</a> {consentPost}</span>
+      </label>
       <button class="new-button" type="submit">{c.contact.submit} <span aria-hidden="true">↗</span></button>
       <p class="brief-status" id="new-brief-status" data-success={successMessage} data-error={errorMessage} hidden aria-live="polite"></p>
     </form>
@@ -67,6 +80,8 @@ const errorMessage = {
 </NewDirectionLayout>
 
 <script>
+  import { sendLead } from '../../lib/leads';
+
   const form = document.getElementById('new-brief-form') as HTMLFormElement | null;
   const status = document.getElementById('new-brief-status') as HTMLElement | null;
   const button = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
@@ -89,15 +104,9 @@ const errorMessage = {
         `🎯 <b>Typ projektu:</b> ${cType}\n\n` +
         `💬 <b>Wiadomość:</b>\n${cMsg}`;
 
-      await fetch('https://api.telegram.org/bot9268064724:AAFb0yXWLH2DmssGfsCbW_bibew0NoJ_Lws/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: '1327146718',
-          text: tgText,
-          parse_mode: 'HTML',
-        }),
-      });
+      const delivered = await sendLead({ kind: 'contact', lang: 'pl', text: tgText, name: String(cName) });
+      if (!delivered) throw new Error('lead delivery failed');
+
       form.reset();
       if (status) {
         status.textContent = status.dataset.success ?? '';
@@ -125,6 +134,9 @@ const errorMessage = {
   .brief textarea { resize: vertical; min-height: 9rem; line-height: 1.55; }
   .brief .new-button { align-self: flex-start; margin-top: 1rem; background: var(--nd-ink); cursor: pointer; }
   .brief-status { margin: 0; color: var(--nd-muted); font-size: .85rem; line-height: 1.55; }
+  .brief-consent { display: flex; gap: .55rem; align-items: flex-start; font-size: .8rem; line-height: 1.5; color: var(--nd-muted); }
+  .brief-consent input { margin-top: .15rem; width: 1rem; height: 1rem; accent-color: var(--nd-accent, currentColor); flex: none; }
+  .brief-consent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .contact-aside { display: flex; flex-direction: column; align-items: start; gap: 1rem; padding-top: .1rem; }
   .contact-aside a { display: flex; justify-content: space-between; width: 100%; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--nd-line); font-family: var(--nd-serif); font-size: clamp(1.6rem, 2.4vw, 2.4rem); letter-spacing: -.04em; }
   .contact-aside a span { color: var(--nd-accent); font-family: var(--nd-sans); font-size: 1rem; }

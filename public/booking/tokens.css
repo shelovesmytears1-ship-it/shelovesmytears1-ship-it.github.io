@@ -1,0 +1,89 @@
+/* ============================================================
+   tokens.css — projects/booking
+   Референс: https://calendly.com (снято из live computed-стилей 2026-09-18)
+   Направление: чистый тёплый SaaS — кремовый фон, navy-чернила, мягкие
+   скругления, много воздуха, один акцентный синий. НЕ брутализм.
+
+   КАРКАС-ЗАПРЕТЫ (глобальные, из RELAY.md — не нарушать):
+   - нет backdrop-filter: blur() и светящихся градиентных рамок;
+   - нет ad-hoc пикселей — только --space-*;
+   - нет transition: all и дефолтного ease — только кривые ниже;
+   - тени только мягкие И ФУНКЦИОНАЛЬНЫЕ (подъём карточки), не декор.
+
+   ПЕРЕБИВ ДЕФОЛТА (осознанно, от референса, а не по инерции):
+   - радиус НЕ 2px: Calendly построен на мягких скруглениях и pill-кнопках —
+     это его язык, поэтому --radius: 8px и --radius-pill: 999px легитимны.
+   ============================================================ */
+
+:root {
+  /* --- Surface (solid, без альфы — естественный убийца glassmorphism) --- */
+  --bg-base: #FCFBF8;            /* тёплый кремовый фон страницы */
+  --bg-surface: #FFFFFF;         /* карточки, поповеры */
+  --bg-surface-warm: #F5F3EE;    /* тёплая вторичная секция */
+  --bg-surface-elevated: #FFFFFF;
+  --bg-tint-accent: #C3DFFE;     /* мягкий синий тинт для иллюстраций/бейджей */
+
+  /* --- Ink / текст --- */
+  --ink: #071A31;                /* основной navy — заголовки и текст */
+  --ink-muted: #4A5A6B;          /* вторичный текст (выведен от navy) */
+  --border-subtle: #E4E6E9;
+  --border-strong: #D8DCE0;
+
+  /* --- Accent (бренд-синий Calendly) --- */
+  --accent: #006BFF;
+  --accent-hover: #0057CC;
+  --on-accent: #FFFFFF;
+
+  /* --- 4 Product Accents (T-06 связная цветовая система) --- */
+  --accent-scheduling: #006BFF;
+  --accent-ai: #6E56FF;
+  --accent-recaps: #D9386E;
+  --accent-payments: #0E8345;
+
+  /* --- Primary CTA = navy fill, pill (как на референсе) --- */
+  --btn-primary-bg: #071A31;
+  --btn-primary-fg: #FFFFFF;
+
+  /* --- Typography --- */
+  --font-display: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --font-hero: clamp(2.75rem, 6vw, 4.5rem);   /* референс: 72px */
+  --font-h1:   clamp(2rem, 4vw, 3rem);
+  --font-h2:   clamp(1.5rem, 2.5vw, 2rem);
+  --font-body-size: clamp(0.9375rem, 1vw, 1rem); /* референс: 14–16px */
+  --font-micro: 0.8125rem;
+
+  --weight-display: 500;         /* референс держит display на 500, не 700 */
+  --weight-body: 400;
+  --weight-medium: 500;
+
+  --lh-tight: 1.1;               /* референс hero: 79.2/72 */
+  --lh-body: 1.5;
+  --tracking-display: -0.028em;  /* референс: -2px на 72px — ключевой маркер */
+  --tracking-body: 0;
+  --tracking-caps: 0.12em;       /* uppercase-микро — разряжённый */
+
+  /* --- Форма --- */
+  --radius: 8px;                 /* карточки/инпуты */
+  --radius-lg: 16px;             /* крупные блоки */
+  --radius-pill: 999px;          /* кнопки — язык Calendly */
+
+  /* --- Тени: мягкие, функциональные, не диффузный слоп --- */
+  --shadow-card: 0 1px 2px rgba(7, 26, 49, 0.06), 0 4px 12px rgba(7, 26, 49, 0.05);
+  --shadow-pop:  0 8px 24px rgba(7, 26, 49, 0.10);
+
+  /* --- Motion (каркас, референс данных не дал — берём стандарт) --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 400ms;
+
+  /* --- Сетка / spacing (фиксированный шаг, никаких ad-hoc px) --- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 48px;
+  --space-12: 64px; --space-16: 96px; --space-20: 128px;
+  --container-max: 1200px;
+  --gutter: clamp(16px, 4vw, 64px);
+}
