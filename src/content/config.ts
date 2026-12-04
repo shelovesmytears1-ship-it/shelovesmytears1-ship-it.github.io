@@ -36,6 +36,8 @@ const cases = defineCollection({
     accent:       z.string().optional(),
     bg:           z.string().optional(),
     siteUrl:      z.string().url().optional(),
+  /** Public live demo linked explicitly (bypasses the local-demo rewrite). */
+  demoUrl: z.string().url().optional(),
     technologies: z.array(z.string()).default([]),
     region:       z.array(z.string()).default([]),
     /** One-line summary in master locale (RU) — voice-locked per decision 006. */

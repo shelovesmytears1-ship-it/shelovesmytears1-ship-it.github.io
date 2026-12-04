@@ -1,5 +1,13 @@
 ---
 import type { Lang } from '../../i18n/ui';
+import { useT } from '../../i18n/ui';
+import {
+   packageCards,
+  packagePickNote,
+  packageName,
+  termsFor,
+  type PackageId,
+} from '../../data/packages';
 
 interface Props {
   lang?: Lang;
@@ -12,8 +20,14 @@ const dict = {
     metaGhost: 'START',
     eye: 'FORMULARZ WDROŻENIA',
     title: 'Uruchomienie strony',
-    titleAccent: 'One-Page.',
-    lede: 'Wypełnij poniższe dane (zajmuje ok. 3 minut). Na tej podstawie przygotowujemy układ strony, podpinamy domenę i uruchamiamy projekt w 4–5 dni.',
+    titleAccent: 'krok po kroku.',
+    lede: 'Wypełnij poniższe dane (zajmuje ok. 3 minut). Wybierz pakiet i opisz zadanie — na tej podstawie przygotowuję strukturę strony, uruchamiam projekt. Domena i hosting — jeśli przekażesz dostępy.',
+    packagesEyebrow: 'PAKIETY',
+    packagesTitle: 'Trzy pakiety,',
+    packagesAccent: 'zero niespodzianek.',
+    packagesNote: 'Formularz z przekazaniem danych, drugi język, dodatkowe strony i sklep — osobna wycena. Domena, płatny hosting i zewnętrzne serwisy — osobno w wycenie, gdy są potrzebne.',
+    secPackage: 'Pakiet',
+    customNote: 'Napisz w usługach, co ma robić strona: kalkulator, rezerwacje, drugi język, dodatkowe strony lub sklep. Cenę i termin podam po ustaleniu zakresu.',
     sec1: 'Dane firmy i kontakt',
     name: 'Nazwa firmy lub imię i nazwisko wykonawcy *',
     namePh: 'np. Usługi Gazowe i Hydrauliczne Jan Kowalski',
@@ -34,17 +48,11 @@ const dict = {
     photosPh: 'Wklej link do folderu ze zdjęciami lub zaznacz, że prześlesz na WhatsApp',
     photosHint: 'Zdjęcia możesz też po prostu podesłać bezpośrednio na nasz WhatsApp po wysłaniu formularza.',
     sec3: 'Warunki zlecenia i rozliczenia',
-    termsTitle: 'Podsumowanie warunków współpracy (One-Page pod klucz):',
-    termsPrice: 'Cena kompletna: 1 490 zł (bez żadnych ukrytych kosztów ani miesięcznych abonamentów za stronę).',
-    termsDeposit: 'Zadatek 50/50: 50% zadatku na start prac (745 zł), druga połowa (745 zł) dopiero po pełnym wdrożeniu i akceptacji strony na Twoim telefonie.',
-    termsTime: 'Czas realizacji: 4–5 dni roboczych od momentu przekazania materiałów.',
-    termsQuality: 'Gwarancja i jakość: W cenie domena .pl, darmowy i szybki hosting na zawsze, optymalizacja pod smartfony (97+ PageSpeed) oraz 2 tury bezpłatnych poprawek.',
-    checkbox: 'Akceptuję powyższe warunki zlecenia i zamawiam wdrożenie strony w kwocie 1 490 zł (rozliczenie 50/50).',
+    termsTitle: 'Podsumowanie warunków współpracy (wybrany pakiet):',
     submit: 'Zatwierdź zlecenie i przejdź do wdrożenia →',
     successTitle: 'Zgłoszenie zostało pomyślnie przyjęte!',
     successLead: 'Dziękujemy za złożenie zamówienia. Dane zostały zarejestrowane w Overflow Web.',
-    stepTitle: 'Kolejny krok — wpłata zadatku (50% = 745 zł):',
-    stepDesc: 'Abyśmy mogli od razu zarezerwować domenę i rozpocząć składanie strony, prosimy o wpłatę zadatku:',
+    stepDesc: 'Abyśmy mogli zarezerwować termin i rozpocząć składanie strony, prosimy o wpłatę zadatku:',
     recipient: 'Odbiorca: Overflow Web — Daniil',
     titlePay: 'Tytuł przelewu: Zadatek na wdrożenie strony — ',
     blik: 'BLIK na numer: +48 501 391 291 (lub przelew tradycyjny)',
@@ -63,8 +71,14 @@ const dict = {
     metaGhost: 'СТАРТ',
     eye: 'ФОРМА ЗАПУСКА ПРОЕКТА',
     title: 'Запуск сайта',
-    titleAccent: 'One-Page.',
-    lede: 'Заполните данные ниже (занимает около 3 минут). На их основе мы собираем структуру сайта, подключаем домен и запускаем проект за 4–5 дней.',
+    titleAccent: 'шаг за шагом.',
+    lede: 'Заполните данные ниже (занимает около 3 минут). Выберите пакет и опишите задачу — на этой основе я собираю структуру сайта, публикую проект. Домен и хостинг — если передадите доступы.',
+    packagesEyebrow: 'ПАКЕТЫ',
+    packagesTitle: 'Три пакета,',
+    packagesAccent: 'без сюрпризов.',
+    packagesNote: 'Форма с передачей данных, второй язык, дополнительные страницы и магазин — отдельная оценка. Домен, платный хостинг и внешние сервисы — отдельно в смете, когда нужны.',
+    secPackage: 'Пакет',
+    customNote: 'Опишите в услугах, что должна делать страница: калькулятор, запись, второй язык, дополнительные страницы или магазин. Цену и срок назову после согласования объёма.',
     sec1: 'Данные компании и контакты',
     name: 'Название компании или имя мастера *',
     namePh: 'например: Сантехник и Газовщик Ян Ковальский',
@@ -85,17 +99,11 @@ const dict = {
     photosPh: 'Вставьте ссылку на папку или укажите, что пришлете в WhatsApp',
     photosHint: 'Фотографии можно также просто отправить напрямую нам в WhatsApp после заполнения формы.',
     sec3: 'Условия заказа и расчёта',
-    termsTitle: 'Условия сотрудничества (One-Page сайт под ключ):',
-    termsPrice: 'Полная стоимость: 1 490 zł (без скрытых платежей и без ежемесячных абонентских плат).',
-    termsDeposit: 'Оплата 50/50: 50% задаток на старт работ (745 zł), вторая половина (745 zł) только после полной сдачи и проверки на вашем телефоне.',
-    termsTime: 'Срок разработки: 4–5 рабочих дней с момента предоставления информации.',
-    termsQuality: 'Гарантия и качество: Включен домен .pl, вечный бесплатный быстрый хостинг, идеальная мобильная версия (97+ PageSpeed) и 2 раунда правок.',
-    checkbox: 'Принимаю условия заказа и заказываю разработку сайта на сумму 1 490 zł (расчёт 50/50).',
+    termsTitle: 'Условия сотрудничества (выбранный пакет):',
     submit: 'Подтвердить заказ и перейти к запуску →',
     successTitle: 'Заявка успешно принята!',
     successLead: 'Спасибо за заказ. Данные зарегистрированы в Overflow Web.',
-    stepTitle: 'Следующий шаг — оплата задатка (50% = 745 zł):',
-    stepDesc: 'Чтобы мы сразу зарезервировали домен и начали сборку сайта, переведите задаток:',
+    stepDesc: 'Чтобы мы зарезервировали срок и начали сборку сайта, переведите задаток:',
     recipient: 'Получатель: Overflow Web — Daniil',
     titlePay: 'Назначение перевода: Задаток за разработку сайта — ',
     blik: 'BLIK на номер: +48 501 391 291 (или банковский перевод)',
@@ -113,9 +121,15 @@ const dict = {
   en: {
     metaGhost: 'START',
     eye: 'PROJECT ONBOARDING FORM',
-    title: 'Turnkey Launch of',
-    titleAccent: 'One-Page Site.',
-    lede: 'Fill in the details below (~3 minutes). Based on this information, we build your layout, connect your domain, and launch within 4–5 business days.',
+    title: 'Website launch',
+    titleAccent: 'step by step.',
+    lede: 'Fill in the details below (~3 minutes). Choose a package and describe the task — based on this I build the layout, launch the project. Domain and hosting — if you provide access.',
+    packagesEyebrow: 'PACKAGES',
+    packagesTitle: 'Three packages,',
+    packagesAccent: 'no surprises.',
+    packagesNote: 'A form that sends data, a second language, extra pages and a shop are quoted separately. Domain, paid hosting and external services are quoted separately when needed.',
+    secPackage: 'Package',
+    customNote: 'Describe in the services field what the site should do: calculator, bookings, a second language, extra pages or a shop. I set the price and timeline once the scope is agreed.',
     sec1: 'Company & Contact Info',
     name: 'Company name or contractor full name *',
     namePh: 'e.g. Kowalski Gas & Plumbing Services',
@@ -136,17 +150,11 @@ const dict = {
     photosPh: 'Paste a link to your folder or note that you will send them via WhatsApp',
     photosHint: 'You can also send your photos directly to our WhatsApp right after submitting.',
     sec3: 'Order Terms & Payment',
-    termsTitle: 'Collaboration terms summary (Turnkey One-Page site):',
-    termsPrice: 'Total price: 1,490 zł (no hidden fees and no monthly subscriptions for the website).',
-    termsDeposit: '50/50 split: 50% deposit to start (745 zł), second 50% (745 zł) only after full deployment and approval on your mobile phone.',
-    termsTime: 'Turnaround time: 4–5 business days from receiving content.',
-    termsQuality: 'Included: .pl domain, fast lifetime 0 zł hosting, mobile optimization (97+ PageSpeed), and 2 revision rounds.',
-    checkbox: 'I accept the order terms and request turnkey website implementation for 1,490 zł (50/50 payment).',
+    termsTitle: 'Collaboration terms (selected package):',
     submit: 'Confirm order & proceed to launch →',
     successTitle: 'Order successfully received!',
     successLead: 'Thank you. Your project brief has been registered with Overflow Web.',
-    stepTitle: 'Next step — 50% deposit payment (745 zł):',
-    stepDesc: 'To reserve your domain name and start page assembly immediately, please transfer the deposit:',
+    stepDesc: 'To reserve your slot and start building the site, please transfer the deposit:',
     recipient: 'Recipient: Overflow Web — Daniil',
     titlePay: 'Transfer title: Website setup deposit — ',
     blik: 'BLIK to number: +48 501 391 291 (or bank transfer)',
@@ -165,8 +173,14 @@ const dict = {
     metaGhost: 'СТАРТ',
     eye: 'ФОРМА ЗАПУСКУ ПРОЄКТУ',
     title: 'Запуск сайту',
-    titleAccent: 'One-Page.',
-    lede: 'Заповніть дані нижче (займає близько 3 хвилин). На їх основі ми створюємо структуру сайту, підключаємо домен та запускаємо проєкт за 4–5 днів.',
+    titleAccent: 'крок за кроком.',
+    lede: 'Заповніть дані нижче (займає близько 3 хвилин). Оберіть пакет і опишіть задачу — на цій основі я створюю структуру сайту, публікую проєкт. Домен і хостинг — якщо передасте доступи.',
+    packagesEyebrow: 'ПАКЕТИ',
+    packagesTitle: 'Три пакети,',
+    packagesAccent: 'без сюрпризів.',
+    packagesNote: 'Форма з передаванням даних, друга мова, додаткові сторінки та магазин — окрема оцінка. Домен, платний хостинг і зовнішні сервіси — окремо у кошторисі, коли потрібні.',
+    secPackage: 'Пакет',
+    customNote: 'Опишіть у послугах, що має робити сторінка: калькулятор, запис, друга мова, додаткові сторінки або магазин. Ціну й термін назву після узгодження обсягу.',
     sec1: 'Дані компанії та контакти',
     name: 'Назва компанії або ім’я майстра *',
     namePh: 'наприклад: Сантехніка та Газ Ян Ковальський',
@@ -187,17 +201,11 @@ const dict = {
     photosPh: 'Вставте посилання на папку або вкажіть, що надішлете у WhatsApp',
     photosHint: 'Фотографії можна також просто надіслати нам у WhatsApp після заповнення форми.',
     sec3: 'Умови замовлення та розрахунку',
-    termsTitle: 'Умови співпраці (One-Page сайт під ключ):',
-    termsPrice: 'Повна вартість: 1 490 zł (без прихованих витрат і без щомісячної абонплати за сайт).',
-    termsDeposit: 'Оплата 50/50: 50% завдаток на старт робіт (745 zł), друга частина (745 zł) лише після повної здачі та перевірки на вашому телефоні.',
-    termsTime: 'Термін виконання: 4–5 робочих днів з моменту надання матеріалів.',
-    termsQuality: 'Гарантія та якість: Включено домен .pl, безкоштовний швидкий хостинг назавжди, оптимізація під смартфони (97+ PageSpeed) та 2 раунди правок.',
-    checkbox: 'Приймаю умови замовлення та замовляю розробку сайту на суму 1 490 zł (розрахунок 50/50).',
+    termsTitle: 'Умови співпраці (обраний пакет):',
     submit: 'Підтвердити замовлення та перейти до запуску →',
     successTitle: 'Заявку успішно прийнято!',
     successLead: 'Дякуємо за замовлення. Дані зареєстровано в Overflow Web.',
-    stepTitle: 'Наступний крок — внесення завдатку (50% = 745 zł):',
-    stepDesc: 'Щоб ми одразу зареєстрували домен та розпочали збірку сайту, внесіть завдаток:',
+    stepDesc: 'Щоб ми зарезервували строк і розпочали збірку сайту, внесіть завдаток:',
     recipient: 'Отримувач: Overflow Web — Daniil',
     titlePay: 'Призначення платежу: Завдаток за створення сайту — ',
     blik: 'BLIK на номер: +48 501 391 291 (або банківський переказ)',
@@ -215,7 +223,29 @@ const dict = {
 };
 
 const t = dict[lang] || dict.pl;
+const ui = useT(lang);
 const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
+
+// Pakiety i terminy biorą się z jednego źródła — src/data/packages.ts,
+// więc formularz, ekran potwierdzenia, Telegram i WhatsApp zawsze pokazują
+// te same kwoty: Start 1 000 zł (500 + 500), Firmowa od 2 490 zł,
+// zadatek 50% od uzgodnionej sumy, 1 i 2 rundy poprawek.
+const startTerms = termsFor('start', lang);
+const cards = packageCards(lang);
+const options = (['start', 'firmowa', 'custom'] as PackageId[]).map((id) => ({
+  id,
+  name: packageName(id, lang),
+  price: termsFor(id, lang).price,
+  note: packagePickNote(id, lang),
+}));
+const faqPairs = [
+  ['contact.faq.q1', 'contact.faq.a1'],
+  ['contact.faq.q2', 'contact.faq.a2'],
+  ['contact.faq.q3', 'contact.faq.a3'],
+  ['contact.faq.q4', 'contact.faq.a4'],
+  ['contact.faq.q5', 'contact.faq.a5'],
+  ['contact.faq.q6', 'contact.faq.a6'],
+] as const;
 ---
 
 <section class="page-hero wrap">
@@ -225,13 +255,55 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
   <p class="page-lede">{t.lede}</p>
 </section>
 
+<!-- Blok pakietów — wszystkie kwoty, terminy i rundy poprawek z src/data/packages.ts -->
+<section class="sec wrap" id="pakiety">
+  <div class="pkg-head">
+    <p class="eye">{t.packagesEyebrow}</p>
+    <h2 class="disp pkg-title">{t.packagesTitle} <em>{t.packagesAccent}</em></h2>
+  </div>
+  <div class="pkg-cards">
+    {cards.map((card) => (
+      <article class="pkg-card">
+        <p class="pkg-card__name mono">{card.name}</p>
+        <p class="pkg-card__price disp">{card.price}</p>
+        <ul class="pkg-card__list">
+          {card.lines.map((line) => <li>{line}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <p class="pkg-note">{t.packagesNote}</p>
+</section>
+
 <section class="sec wrap" style="max-width: 860px; margin-inline: auto;">
   <div class="brief-card">
     <form id="brief-form" class="brief-form" data-intro={t.waIntro} data-lang={lang} data-sending={t.sending}>
       <input type="text" name="bot-field" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off" />
-      <!-- Sekcja 1: Dane firmy -->
+
+      <!-- Sekcja 1: wybór pakietu -->
       <div class="brief-group">
-        <h2 class="brief-heading"><span>01</span> {t.sec1}</h2>
+        <h2 class="brief-heading"><span>01</span> {t.secPackage}</h2>
+        <div class="pkg-picker" role="radiogroup" aria-label={t.secPackage}>
+          {options.map((opt) => (
+            <label class="pkg-opt">
+              <input type="radio" name="package" value={opt.id} checked={opt.id === 'start'} required={opt.id === 'start'} />
+              <span class="pkg-opt__body">
+                <span class="pkg-opt__row">
+                  <strong class="pkg-opt__name">{opt.name}</strong>
+                  <span class="pkg-opt__price">{opt.price}</span>
+                </span>
+                <span class="pkg-opt__note">{opt.note}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+
+        <p class="b-hint pkg-custom-note" id="brief-custom-note" hidden>{t.customNote}</p>
+      </div>
+
+      <!-- Sekcja 2: Dane firmy -->
+      <div class="brief-group">
+        <h2 class="brief-heading"><span>02</span> {t.sec1}</h2>
         <label class="b-field">
           <span>{t.name}</span>
           <input type="text" id="b-name" name="name" required placeholder={t.namePh} autocomplete="organization" />
@@ -252,9 +324,9 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
         </label>
       </div>
 
-      <!-- Sekcja 2: Oferta i usługi -->
+      <!-- Sekcja 3: Oferta i usługi -->
       <div class="brief-group">
-        <h2 class="brief-heading"><span>02</span> {t.sec2}</h2>
+        <h2 class="brief-heading"><span>03</span> {t.sec2}</h2>
         <label class="b-field">
           <span>{t.services}</span>
           <textarea id="b-services" name="services" rows="4" required placeholder={t.servicesPh}></textarea>
@@ -274,22 +346,22 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
         </label>
       </div>
 
-      <!-- Sekcja 3: Warunki umowy -->
+      <!-- Sekcja 4: Warunki umowy -->
       <div class="brief-group">
-        <h2 class="brief-heading"><span>03</span> {t.sec3}</h2>
+        <h2 class="brief-heading"><span>04</span> {t.sec3}</h2>
         <div class="terms-box">
           <h3 class="terms-title">{t.termsTitle}</h3>
-          <ul class="terms-list">
-            <li><strong>{t.termsPrice}</strong></li>
-            <li><strong>{t.termsDeposit}</strong></li>
-            <li>{t.termsTime}</li>
-            <li>{t.termsQuality}</li>
+          <ul class="terms-list" id="brief-terms">
+            <li data-term="price"><strong>{startTerms.lines.price}</strong></li>
+            <li data-term="deposit"><strong>{startTerms.lines.deposit}</strong></li>
+            <li data-term="time">{startTerms.lines.time}</li>
+            <li data-term="quality">{startTerms.lines.quality}</li>
           </ul>
         </div>
 
         <label class="b-checkbox">
           <input type="checkbox" id="b-terms" name="terms" required />
-          <span><strong>{t.checkbox}</strong></span>
+          <span><strong id="brief-checkbox-text">{startTerms.checkbox}</strong></span>
         </label>
 
         <label class="b-checkbox b-consent">
@@ -325,15 +397,16 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
     <div id="brief-success" class="brief-success" hidden role="status" aria-live="polite" tabindex="-1">
       <div class="success-icon">✓</div>
       <h2 class="disp">{t.successTitle}</h2>
-      <p class="success-lead">{t.successLead}</p>
-      
+      <p class="success-lead" id="brief-success-lead">{t.successLead}</p>
+
       <div class="success-box">
-        <h3>{t.stepTitle}</h3>
-        <p>{t.stepDesc}</p>
-        <div class="pay-details">
+        <h3 id="brief-step-title">{startTerms.stepTitle}</h3>
+        <p id="brief-step-desc">{t.stepDesc}</p>
+        <div class="pay-details" id="brief-pay-details">
           <p><strong>{t.recipient}</strong></p>
           <p><strong>{t.titlePay}</strong><span id="pay-name">[Nazwa]</span></p>
           <p><strong>{t.blik}</strong></p>
+          <p id="brief-step-amount">{startTerms.stepAmount}</p>
         </div>
       </div>
 
@@ -341,6 +414,22 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
         <span class="btn-text">{t.waBtn}</span>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- FAQ: ceny, terminy, poprawki i domena — teksty z i18n/ui.ts -->
+<section class="sec wrap brief-faq" id="faq-brief">
+  <h2 class="disp brief-faq__title">{ui('contact.faq.title')}</h2>
+  <div class="c-faq">
+    {faqPairs.map(([q, a]) => (
+      <details class="c-faq__item">
+        <summary class="c-faq__q">
+          <span>{ui(q)}</span>
+          <span class="c-faq__plus" aria-hidden="true">+</span>
+        </summary>
+        <p class="c-faq__a">{ui(a)}</p>
+      </details>
+    ))}
   </div>
 </section>
 
@@ -543,54 +632,301 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+/* Pakiety — dane z src/data/packages.ts */
+.pkg-head {
+  margin-bottom: 1.5rem;
+}
+.pkg-title {
+  margin-top: 0.75rem;
+}
+.pkg-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 860px) {
+  .pkg-cards { grid-template-columns: 1fr; }
+}
+.pkg-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.pkg-card:first-child {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.pkg-card__name {
+  font-family: var(--mono), monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+.pkg-card__price {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.pkg-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.pkg-card__list li::before {
+  content: "· ";
+  color: var(--accent);
+  font-weight: bold;
+}
+.pkg-note {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* Wybór pakietu w formularzu */
+.pkg-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.pkg-opt {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  background: var(--bg);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.pkg-opt:hover {
+  border-color: var(--muted);
+}
+.pkg-opt:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.pkg-opt:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pkg-opt input[type="radio"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--accent);
+}
+.pkg-opt__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.pkg-opt__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.pkg-opt__name {
+  font-size: 1rem;
+}
+.pkg-opt__price {
+  font-family: var(--mono), monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pkg-opt__note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pkg-custom-note {
+  margin-top: 0.75rem;
+}
+
+/* Wymagane do prawidłowego ukrywania pól i ekranów */
+.brief-form [hidden] {
+  display: none !important;
+}
+
+/* FAQ o cenach, terminach i domenie */
+.brief-faq {
+  margin-top: 3rem;
+}
+.brief-faq__title {
+  margin-bottom: 1.25rem;
+}
+.c-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.c-faq__item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color var(--dur-ui) ease;
+}
+.c-faq__item[open] { border-color: var(--border2); }
+.c-faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.c-faq__q::-webkit-details-marker { display: none; }
+.c-faq__plus {
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform var(--dur-ui) ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+.c-faq__item[open] .c-faq__plus {
+  transform: rotate(45deg);
+}
+.c-faq__a {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  padding: 0 1.1rem 1.1rem;
+  margin: 0;
+  max-width: none;
+}
 </style>
 
+<!-- Pakiety, wybór w formularzu, ekran potwierdzenia i teksty wiadomości -->
 <script>
-  import { sendLead } from '../../lib/leads';
+import { termsFor } from '../../data/packages';
+import type { PackageId, PackageLang } from '../../data/packages';
+import { sendLead } from '../../lib/leads';
 
-  const form = document.getElementById('brief-form') as HTMLFormElement;
+const form = document.getElementById('brief-form') as HTMLFormElement | null;
+
+if (form) {
+  const lang = (form.dataset.lang || 'pl') as PackageLang;
   const success = document.getElementById('brief-success');
   const handoff = document.getElementById('brief-handoff');
   const payName = document.getElementById('pay-name');
-  const waBtn = document.getElementById('wa-confirm-btn') as HTMLAnchorElement;
-  const waFailBtn = document.getElementById('wa-fail-btn') as HTMLAnchorElement;
-  const mailFailBtn = document.getElementById('mail-fail-btn') as HTMLAnchorElement;
-  const submitBtn = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const waBtn = document.getElementById('wa-confirm-btn') as HTMLAnchorElement | null;
+  const waFailBtn = document.getElementById('wa-fail-btn') as HTMLAnchorElement | null;
+  const mailFailBtn = document.getElementById('mail-fail-btn') as HTMLAnchorElement | null;
+  const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const submitLabel = submitBtn?.querySelector<HTMLElement>('.btn-text');
   const submitText = submitLabel?.textContent || '';
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    if (fd.get('bot-field')) return;
-    const name = fd.get('name') as string;
-    const phone = fd.get('phone') as string;
-    const email = fd.get('email') as string;
-    const city = fd.get('city') as string;
-    const services = fd.get('services') as string;
-    const certs = fd.get('certs') as string;
-    const domain = fd.get('domain') as string;
-    const photos = fd.get('photos') as string;
-    const waIntro = form.dataset.intro || 'Cześć Daniil!';
-    const curLang = form.dataset.lang || 'pl';
+  const customNote = document.getElementById('brief-custom-note');
+  const termsList = document.getElementById('brief-terms');
+  const checkboxText = document.getElementById('brief-checkbox-text');
+  const stepTitleEl = document.getElementById('brief-step-title');
+  const stepDescEl = document.getElementById('brief-step-desc');
+  const stepAmountEl = document.getElementById('brief-step-amount');
+  const successLeadEl = document.getElementById('brief-success-lead');
+  const payDetails = document.getElementById('brief-pay-details');
+  const pkgInputs = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="package"]'));
 
-    // Заявка уходит на собственный эндпоинт (PUBLIC_LEADS_ENDPOINT).
-    // Токены мессенджеров в браузере не держим: бандл публичный.
-    const tgText = `🔥 <b>NOWE ZGŁOSZENIE / BRIEF (1 490 zł) [${curLang.toUpperCase()}]</b>\n\n` +
+  const chosen = (): PackageId => {
+    const found = pkgInputs.find((input) => input.checked);
+    const value = found?.value;
+    return value === 'firmowa' || value === 'custom' ? value : 'start';
+  };
+
+  // Вся математика и тексты — из packages.ts: сумма, задаток 50/50,
+  // сроки и число правок не дублируются в разметке. Для Firmowa
+  // и индивидуальных проектов сумма не подставляется: сначала расчёт.
+  const sync = () => {
+    const id = chosen();
+    const view = termsFor(id, lang);
+
+    termsList?.querySelectorAll<HTMLElement>('[data-term]').forEach((node) => {
+      const key = (node.dataset.term || 'price') as keyof typeof view.lines;
+      const text = view.lines[key];
+      const strong = node.querySelector('strong');
+      if (strong) strong.textContent = text;
+      else node.textContent = text;
+    });
+
+    if (checkboxText) checkboxText.textContent = view.checkbox;
+    if (stepTitleEl) stepTitleEl.textContent = view.stepTitle;
+    if (stepDescEl) stepDescEl.textContent = view.stepDesc;
+    if (stepAmountEl) stepAmountEl.textContent = view.stepAmount;
+    if (successLeadEl) successLeadEl.textContent = view.successLead;
+    if (payDetails) payDetails.hidden = !view.payBox;
+    if (customNote) customNote.hidden = id !== 'custom';
+  };
+
+  pkgInputs.forEach((input) => {
+    input.addEventListener('change', sync);
+  });
+
+  sync();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (data.get('bot-field')) return;
+
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const city = String(data.get('city') || '').trim();
+    const services = String(data.get('services') || '').trim();
+    const certs = String(data.get('certs') || '').trim();
+    const domain = String(data.get('domain') || '').trim();
+    const photos = String(data.get('photos') || '').trim();
+
+    sync();
+    const view = termsFor(chosen(), lang);
+
+    // Текст заявки: заголовок и суммы берём из packages.ts,
+    // чтобы в Telegram уходила та же цифра, что на экране.
+    const tgText = `🔥 <b>${view.header} [${lang.toUpperCase()}]</b>\n\n` +
       `👤 <b>Klient / Firma:</b> ${name}\n` +
       `📞 <b>Telefon:</b> ${phone}\n` +
       `✉️ <b>E-mail:</b> ${email}\n` +
       `📍 <b>Miasto:</b> ${city}\n\n` +
+      `📦 <b>Pakiet:</b> ${view.name} — ${view.amount}\n` +
+      `🏦 <b>Zadatek 50/50:</b> ${view.depositSummary}\n\n` +
       `🛠 <b>Usługi i cennik:</b>\n${services}\n\n` +
       (certs ? `📜 <b>Certyfikaty:</b> ${certs}\n` : '') +
       (domain ? `🌐 <b>Domena:</b> ${domain}\n` : '') +
       (photos ? `📸 <b>Zdjęcia/Logo:</b> ${photos}\n` : '') +
-      `\n✅ <b>Warunki umowy 50/50:</b> Zaakceptowano (1 490 zł, zadatek 745 zł)`;
+      `\n📌 <b>Warunki:</b>\n- ${view.lines.price}\n- ${view.lines.deposit}\n- ${view.lines.time}\n- ${view.lines.quality}\n\n` +
+      `✅ <b>Akceptacja:</b> ${view.acceptLabel}`;
 
     const plainText = tgText.replace(/<\/?b>/g, '');
 
-    // Format WhatsApp message
-    const msg = `${waIntro}\n\n` +
+    const msg = `${form.dataset.intro || 'Cześć Daniil!'}\n\n` +
+      `*Pakiet:* ${view.name} — ${view.amount}\n` +
+      `*Zadatek 50/50:* ${view.depositSummary}\n` +
       `*Firma / Klient:* ${name}\n` +
       `*Telefon:* ${phone}\n` +
       `*E-mail:* ${email}\n` +
@@ -599,7 +935,7 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
       (certs ? `*Uprawnienia:* ${certs}\n` : '') +
       (domain ? `*Domena:* ${domain}\n` : '') +
       (photos ? `*Zdjęcia/Logo:* ${photos}\n` : '') +
-      `\n*Akceptuję warunki umowy (1 490 zł, 50% zadatku na start).* Czekam na potwierdzenie startu!`;
+      `\n*${view.acceptLabel}* Czekam na potwierdzenie startu!`;
 
     const waHref = `https://wa.me/48501391291?text=${encodeURIComponent(msg)}`;
     const mailHref = `mailto:overflow.web1@gmail.com?subject=${encodeURIComponent('Brief: ' + name)}&body=${encodeURIComponent(plainText)}`;
@@ -612,7 +948,7 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
     if (submitBtn) submitBtn.disabled = true;
     if (submitLabel) submitLabel.textContent = form.dataset.sending || '…';
 
-    const delivered = await sendLead({ kind: 'brief', lang: curLang, text: tgText, name, email, phone });
+    const delivered = await sendLead({ kind: 'brief', lang, text: tgText, name, email, phone });
 
     if (submitBtn) submitBtn.disabled = false;
     if (submitLabel) submitLabel.textContent = submitText;
@@ -630,4 +966,5 @@ const privacyHref = lang === 'pl' ? '/privacy/' : `/${lang}/privacy/`;
     }
     window.scrollTo({ top: 100, behavior: 'smooth' });
   });
+}
 </script>

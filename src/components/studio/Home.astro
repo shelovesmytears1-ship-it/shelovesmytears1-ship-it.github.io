@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getNewDirectionCopy } from '../../data/newDirectionI18n';
 import { getResult } from '../../data/caseHelpers';
+import { packageCards } from '../../data/packages';
 import { withBase } from '../../i18n/ui';
 import type { Lang } from '../../i18n/ui';
 
@@ -41,6 +42,42 @@ const galleryItems = pickCases(['edtech', 'schedulehub', 'stepbystep', 'archline
 
 const viewLabel: Record<string, string> = { pl: 'Zobacz', ru: 'Смотреть', en: 'View', ua: 'Дивитись' };
 const view = viewLabel[lang] ?? 'View';
+
+// Короткий блок пакетов на главной: цена и объём видны до формы.
+// Start — фиксированные 1 000 zł, Firmowa — «od 2 490 zł» с расчётом до заказа,
+// индивидуально — оценка по задаче. Цифры берутся из data/packages.ts.
+const pkgBlock: Record<string, { title: string; accent: string; lede: string; cta: string; note: string }> = {
+  pl: {
+    title: 'Pakiety',
+    accent: 'z ceną na wejściu',
+    lede: 'Start — 1 000 zł. Firmowa — od 2 490 zł, dokładną kwotę podaję po wycenie zakresu, przed zamówieniem. Indywidualnie — ocena po ustaleniu zadania.',
+    cta: 'Porozmawiajmy',
+    note: 'Wybór pakietu nie zobowiązuje do płatności.',
+  },
+  ru: {
+    title: 'Пакеты',
+    accent: 'с ценой сразу',
+    lede: 'Старт — 1 000 zł. Фирменная — от 2 490 zł, точную сумму называю после расчёта объёма, до заказа. Индивидуально — оценка по задаче.',
+    cta: 'Обсудить проект',
+    note: 'Выбор пакета не обязывает к оплате.',
+  },
+  en: {
+    title: 'Packages',
+    accent: 'with the price upfront',
+    lede: 'Start — 1 000 zł. Business — from 2 490 zł; I give the exact amount after a scope review, before the order. Custom — quoted per task.',
+    cta: 'Let’s talk',
+    note: 'Choosing a package does not commit you to payment.',
+  },
+  ua: {
+    title: 'Пакети',
+    accent: 'з ціною відразу',
+    lede: 'Старт — 1 000 zł. Фірмовий — від 2 490 zł, точну суму називаю після оцінки обсягу, до замовлення. Індивідуально — оцінка за задачею.',
+    cta: 'Обговорити проєкт',
+    note: 'Вибір пакета не зобов’язує до оплати.',
+  },
+};
+const pb = pkgBlock[lang] ?? pkgBlock.pl;
+const priceCards = packageCards(lang);
 
 // hero footer strip — column labels (the values themselves already live in i18n)
 const heroMetaLabels: Record<string, { services: string; location: string }> = {
@@ -95,9 +132,14 @@ const verbsSrText = verbsSrByLang[lang] ?? verbsSrByLang.en;
     </h1>
     <p class="hero-sub" data-reveal>{c.home.heroBody}</p>
     <div class="hero-actions" data-reveal>
-      <a class="btn magnetic" href="#contact" data-cursor><span class="btn-text">{c.home.heroCta} →&#xFE0E;</span></a>
+      <a class="btn magnetic" href={p('contact')} data-cursor><span class="btn-text">{c.home.heroCta} →&#xFE0E;</span></a>
       <a class="btn btn-ghost" href="#work" data-cursor><span class="btn-text">{c.home.allWork}</span></a>
     </div>
+ <ul class="hero-prices" data-reveal aria-label={pb.title}>
+ {priceCards.map((card) => (
+ <li><span class="hero-prices__name">{card.name}</span><b class="hero-prices__price">{card.price}</b></li>
+ ))}
+ </ul>
     </div>
     <div class="hero-foot">
       <div class="hero-scroll"><span class="dotline"></span> {c.home.introMeta}</div>
@@ -120,6 +162,25 @@ const verbsSrText = verbsSrByLang[lang] ?? verbsSrByLang.en;
       </div>
     </div>
   </div>
+</section>
+
+<!-- PACKAGES — short price block before the form; CTA goes straight to /contact/ -->
+<section id="pakiety" class="sec wrap home-pkgs">
+  <div class="sec-head home-pkgs__head">
+    <h2 data-reveal>{pb.title} <em>{pb.accent}</em></h2>
+    <a class="btn magnetic" href={p('contact')} data-cursor><span class="btn-text">{pb.cta} →&#xFE0E;</span></a>
+  </div>
+  <p class="home-pkgs__lede" data-reveal>{pb.lede}</p>
+  <ul class="home-pkgs__list">
+    {priceCards.map((card) => (
+      <li class="home-pkgs__row" data-reveal>
+        <span class="home-pkgs__name mono">{card.name}</span>
+        <span class="home-pkgs__price disp">{card.price}</span>
+        <span class="home-pkgs__note">{card.lines[0]}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="home-pkgs__foot mono">{pb.note}</p>
 </section>
 
 <!-- SCROLL-HIGHLIGHT VERBS — the column rises as you scroll; each word ignites in
@@ -248,3 +309,22 @@ const verbsSrText = verbsSrByLang[lang] ?? verbsSrByLang.en;
   </div>
   <p class="contact-response" data-reveal>{c.contact.response}</p>
 </section>
+<style>
+.home-pkgs__head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+.home-pkgs__lede{max-width:58ch;color:var(--muted);margin:1.2rem 0 2.4rem;}
+.home-pkgs__list{list-style:none;border-top:1px solid var(--line);}
+.home-pkgs__row{display:grid;grid-template-columns:1.1fr auto 1.4fr;gap:1.5rem;align-items:baseline;padding:1.35rem 0;border-bottom:1px solid var(--line);}
+.home-pkgs__name{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.home-pkgs__price{font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.03em;white-space:nowrap;font-family:var(--disp),sans-serif;font-weight:700;line-height:1;}
+.home-pkgs__note{color:var(--muted);font-size:.95rem;}
+.hero-prices{display:flex;flex-wrap:wrap;gap:.45rem 1.6rem;list-style:none;margin-top:1.5rem;max-width:34rem;}
+.hero-prices li{display:flex;align-items:baseline;gap:.45rem;border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.hero-prices__name{font-family:var(--mono),monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.hero-prices__price{font-family:var(--disp),sans-serif;font-size:.95rem;letter-spacing:-.02em;white-space:nowrap;}
+.home-pkgs__foot{color:var(--muted);font-size:.72rem;letter-spacing:.08em;margin-top:1rem;}
+@media(max-width:760px){
+.home-pkgs__head{flex-direction:column;align-items:flex-start;gap:1.2rem;}
+.home-pkgs__row{grid-template-columns:1fr auto;gap:.5rem 1rem;}
+.home-pkgs__note{grid-column:1 / -1;}
+}
+</style>

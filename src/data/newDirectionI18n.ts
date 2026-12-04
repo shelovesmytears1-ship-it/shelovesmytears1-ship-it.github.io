@@ -56,7 +56,7 @@ type NewDirectionCopy = {
   method: { title: string; accent: string; lede: string; listLabel: string; resultLabel: string; visualNote: string; phases: Step[]; ctaMeta: string; ctaTitle: string; ctaAccent: string; ctaButton: string };
   about: { availability: string; name: string; role: string; lede: string; label: string; essayTitle: string; essayAccent: string; paragraphs: string[]; servicesMeta: string; servicesTitle: string; servicesAccent: string; services: { n: string; title: string; text: string }[]; stackMeta: string; stackTitle: string; stackAccent: string; stack: { label: string; value: string }[]; cta: string };
   contact: { title: string; titleLine: string; accent: string; lede: string; honeypot: string; name: string; channel: string; type: string; options: string[]; message: string; messagePlaceholder: string; submit: string; quickest: string; response: string };
-  case: { allWork: string; openSite: string; coverAlt: string; context: string; nextAction: string; backToWork: string; similarProject: string; evidence: string };
+  case: { allWork: string; openSite: string; demoCta: string; demoContact: string; coverAlt: string; context: string; nextAction: string; backToWork: string; similarProject: string; evidence: string };
   legal: {
     privacyNav: string;
     impressumNav: string;
@@ -75,7 +75,7 @@ const copy: Record<Lang, NewDirectionCopy> = {
     },
     home: {
       meta: 'NIEZALEŻNY DEVELOPER', location: 'GDAŃSK · PL / REMOTE',
-      heroTitle: 'Nowoczesny frontend.', heroAccent: 'Płynny ruch.', heroTail: 'Interfejsy, które zapadają w pamięć.', heroBody: 'Projektuję i koduję dopracowane serwisy dla marek, które nie godzą się na przeciętność. Od pierwszej makiety po stabilne wdrożenie — bezpośrednio z developerem.', heroCta: 'Opowiedz o projekcie',
+      heroTitle: 'Strony internetowe', heroAccent: 'dla firm.', heroTail: 'Od projektu po publikację.', heroBody: 'Pomagam firmom usługowym pokazać ofertę, obszar działania i sposób kontaktu w jednym miejscu. Projektuję i wdrażam strony, z których wygodnie korzysta się na telefonie.', heroCta: 'Opowiedz o projekcie',
       introMeta: '01 — PODEJŚCIE', intro: 'Nie jestem agencją. Prowadzę projekt osobiście — z dbałością o kierunek wizualny, kod i to, co dzieje się po publikacji.', facts: ['Strategia strony', 'Interfejs i frontend', 'Wdrożenie i jakość'],
       workMeta: '02 — WYBRANE PRACE', workTitle: 'Mniej projektów.', workAccent: 'Więcej charakteru.', workBody: 'Realizacje dla klientów i autorskie koncepty — każdy projekt jest jasno oznaczony.', openProject: 'Otwórz projekt', allWork: 'Zobacz wszystkie prace',
       processMeta: '03 — PROCES', processTitle: 'Jasny proces.', processAccent: 'Bez domysłów.',
@@ -113,7 +113,7 @@ const copy: Record<Lang, NewDirectionCopy> = {
       ], cta: 'Opowiedz o projekcie',
     },
     contact: { title: 'Opowiedz', titleLine: 'o', accent: 'projekcie.', lede: 'Kilka konkretnych zdań wystarczy na start. Odpowiadam osobiście z pytaniami albo wstępnym kierunkiem.', honeypot: 'Nie wypełniaj', name: 'Imię', channel: 'Telegram lub email', type: 'Typ projektu', options: ['Landing page', 'Strona wielostronicowa', 'Sklep / e-commerce', 'Osobista marka', 'Inne'], message: 'O projekcie', messagePlaceholder: 'Cel strony, branża, co ma się zmienić...', submit: 'Wyślij brief', quickest: 'NAJSZYBSZY KONTAKT', response: 'Odpowiadam w ciągu 24 godzin w dni robocze.' },
-    case: { allWork: 'Wszystkie prace', openSite: 'Otwórz stronę', coverAlt: 'Widok strony', context: 'KONTEKST / DECYZJE / EFEKT', nextAction: 'Następna akcja', backToWork: 'Wróć do prac', similarProject: 'Masz podobny projekt?', evidence: 'Konkret projektu' },
+    case: { allWork: 'Wszystkie prace', demoCta: 'Otwórz żywe demo', demoContact: 'Zamów podobny projekt', openSite: 'Otwórz stronę', coverAlt: 'Widok strony', context: 'KONTEKST / DECYZJE / EFEKT', nextAction: 'Następna akcja', backToWork: 'Wróć do prac', similarProject: 'Masz podobny projekt?', evidence: 'Konkret projektu' },
     legal: {
       privacyNav: 'Polityka prywatności', impressumNav: 'Impressum',
       privacy: {
@@ -182,7 +182,7 @@ const copy: Record<Lang, NewDirectionCopy> = {
       ], cta: 'Рассказать о проекте',
     },
     contact: { title: 'Расскажи', titleLine: 'о', accent: 'проекте.', lede: 'Для начала достаточно нескольких конкретных строк. Отвечу лично — с вопросами или первым направлением.', honeypot: 'Не заполняйте', name: 'Имя', channel: 'Telegram или email', type: 'Тип проекта', options: ['Лендинг', 'Многостраничный сайт', 'Магазин / e-commerce', 'Личный бренд', 'Другое'], message: 'О проекте', messagePlaceholder: 'Цель сайта, ниша, что должно измениться...', submit: 'Отправить бриф', quickest: 'САМЫЙ БЫСТРЫЙ КОНТАКТ', response: 'Отвечаю в течение 24 часов в рабочие дни.' },
-    case: { allWork: 'Все работы', openSite: 'Открыть сайт', coverAlt: 'Вид сайта', context: 'КОНТЕКСТ / РЕШЕНИЯ / РЕЗУЛЬТАТ', nextAction: 'Следующее действие', backToWork: 'Вернуться к работам', similarProject: 'Похожий проект?', evidence: 'Конкретика проекта' },
+    case: { allWork: 'Все работы', demoCta: 'Открыть живое демо', demoContact: 'Заказать похожий проект', openSite: 'Открыть сайт', coverAlt: 'Вид сайта', context: 'КОНТЕКСТ / РЕШЕНИЯ / РЕЗУЛЬТАТ', nextAction: 'Следующее действие', backToWork: 'Вернуться к работам', similarProject: 'Похожий проект?', evidence: 'Конкретика проекта' },
     legal: {
       privacyNav: 'Политика конфиденциальности', impressumNav: 'Правовая информация',
       privacy: {
@@ -251,7 +251,7 @@ const copy: Record<Lang, NewDirectionCopy> = {
       ], cta: 'Tell me about your project',
     },
     contact: { title: 'Tell me', titleLine: 'about the', accent: 'project.', lede: 'A few specific sentences are enough to start. I’ll reply personally, with questions or an initial direction.', honeypot: 'Do not fill in', name: 'Name', channel: 'Telegram or email', type: 'Project type', options: ['Landing page', 'Multi-page website', 'Shop / e-commerce', 'Personal brand', 'Other'], message: 'About the project', messagePlaceholder: 'Site goal, industry, what should change...', submit: 'Send brief', quickest: 'QUICKEST CONTACT', response: 'I reply within 24 hours on business days.' },
-    case: { allWork: 'All work', openSite: 'Open website', coverAlt: 'Website view', context: 'CONTEXT / DECISIONS / OUTCOME', nextAction: 'Next action', backToWork: 'Back to work', similarProject: 'Have a similar project?', evidence: 'Project evidence' },
+    case: { allWork: 'All work', demoCta: 'Open the live demo', demoContact: 'Order a similar project', openSite: 'Open website', coverAlt: 'Website view', context: 'CONTEXT / DECISIONS / OUTCOME', nextAction: 'Next action', backToWork: 'Back to work', similarProject: 'Have a similar project?', evidence: 'Project evidence' },
     legal: {
       privacyNav: 'Privacy Policy', impressumNav: 'Impressum',
       privacy: {
@@ -320,7 +320,7 @@ const copy: Record<Lang, NewDirectionCopy> = {
       ], cta: 'Розповісти про проєкт',
     },
     contact: { title: 'Розкажи', titleLine: 'про', accent: 'проєкт.', lede: 'Для початку досить кількох конкретних речень. Відповім особисто — із питаннями або першим напрямком.', honeypot: 'Не заповнюйте', name: 'Ім’я', channel: 'Telegram або email', type: 'Тип проєкту', options: ['Лендінг', 'Багатосторінковий сайт', 'Магазин / e-commerce', 'Особистий бренд', 'Інше'], message: 'Про проєкт', messagePlaceholder: 'Мета сайту, ніша, що має змінитися...', submit: 'Надіслати бриф', quickest: 'НАЙШВИДШИЙ КОНТАКТ', response: 'Відповідаю протягом 24 годин у робочі дні.' },
-    case: { allWork: 'Усі роботи', openSite: 'Відкрити сайт', coverAlt: 'Вигляд сайту', context: 'КОНТЕКСТ / РІШЕННЯ / РЕЗУЛЬТАТ', nextAction: 'Наступна дія', backToWork: 'Повернутися до робіт', similarProject: 'Маєш схожий проєкт?', evidence: 'Конкретика проєкту' },
+    case: { allWork: 'Усі роботи', demoCta: 'Відкрити живе демо', demoContact: 'Замовити схожий проєкт', openSite: 'Відкрити сайт', coverAlt: 'Вигляд сайту', context: 'КОНТЕКСТ / РІШЕННЯ / РЕЗУЛЬТАТ', nextAction: 'Наступна дія', backToWork: 'Повернутися до робіт', similarProject: 'Маєш схожий проєкт?', evidence: 'Конкретика проєкту' },
     legal: {
       privacyNav: 'Політика конфіденційності', impressumNav: 'Правова інформація',
       privacy: {

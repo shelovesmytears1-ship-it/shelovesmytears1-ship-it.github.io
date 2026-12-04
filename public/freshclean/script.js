@@ -4,6 +4,8 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+
   // Global State
   const state = {
     serviceType: 'standard', // 'standard', 'deep', 'renovation'
@@ -281,11 +283,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (bookingForm && modal) {
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const clientName = document.getElementById('fcClientName').value || 'Kliencie';
       const modalMsg = document.getElementById('modalDetails');
       const { total } = calculatePrice();
       if (modalMsg) {
-        modalMsg.innerHTML = `Dziękujemy, <strong>${clientName}</strong>!<br>Rezerwacja na termin <strong>${state.date} (${state.slot})</strong> została zarejestrowana.<br>Koszt orientacyjny: <strong>${total} PLN</strong>.<br>Nasz koordynator skontaktuje się telefonicznie w ciągu 15 minut.`;
+        modalMsg.textContent = `Wybrany termin: ${state.date}, ${state.slot}. Przykładowy koszt: ${total} PLN. To symulacja wyboru terminu.`;
       }
       modal.classList.add('active');
     });

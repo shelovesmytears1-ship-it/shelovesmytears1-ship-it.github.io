@@ -1,11 +1,13 @@
 ---
 import { getNewDirectionCopy } from '../../data/newDirectionI18n';
+import { PACKAGES, packageName, priceLabel } from '../../data/packages';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang?: Lang }
 const { lang = 'pl' } = Astro.props;
 const c = getNewDirectionCopy(lang);
 const ct = c.contact;
+const start = PACKAGES.start;
 
 const successTitle = { pl: 'Brief wysłany.', ru: 'Бриф отправлен.', en: 'Brief sent.', ua: 'Бриф надіслано.' }[lang];
 const successBody  = { pl: 'Odpiszę w ciągu 24 godzin w dni robocze.', ru: 'Отвечу в течение 24 часов в рабочие дни.', en: "I'll reply within 24 hours on business days.", ua: 'Відповім протягом 24 годин у робочі дні.' }[lang];
@@ -28,6 +30,16 @@ const consentPost = {
   <p class="eye" data-reveal>{c.home.contactMeta}</p>
   <h1 class="disp contact-title" data-reveal>{ct.title} {ct.titleLine} <em>{ct.accent}</em></h1>
   <p class="page-lede" data-reveal>{ct.lede}</p>
+  {lang === 'pl' && (
+    <div class="c-start">
+      <div>
+        <h2 class="c-start__title">{packageName('start', lang)} <span>· {priceLabel('start', lang)}</span></h2>
+        <p>Jedna strona, do {start.sectionsMax} sekcji, jeden język i przycisk kontaktu.</p>
+        <p>{start.daysMin}–{start.daysMax} dni roboczych od otrzymania materiałów. Napisz, czym zajmuje się Twoja firma.</p>
+      </div>
+      <a class="btn" href="https://ig.me/m/overflow.web" data-cursor><span class="btn-text">Napisz na Instagramie ↗</span></a>
+    </div>
+  )}
 </section>
 
 <section class="sec wrap contact-grid">
@@ -113,6 +125,10 @@ const consentPost = {
 
 <style>
   .contact-title{font-size:clamp(2.8rem,9vw,7rem);}
+  .c-start{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;border-top:1px solid var(--line);margin-top:clamp(1.5rem,4vw,2.5rem);padding-top:1.2rem;}
+  .c-start__title{font-family:var(--disp),sans-serif;font-weight:var(--disp-w);letter-spacing:var(--disp-ls);font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;}
+  .c-start__title span{white-space:nowrap;}
+  .c-start p{margin-top:.4rem;color:var(--muted);}
   .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:start;}
   .c-form-wrap{display:block;}
   .c-form{display:flex;flex-direction:column;gap:1.2rem;}

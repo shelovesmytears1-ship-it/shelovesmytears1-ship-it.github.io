@@ -2335,3 +2335,66 @@ section.fc-section,
   -webkit-overflow-scrolling: touch !important;
   max-width: 100% !important;
 }
+
+/* Mobile calculator fit: keep every control inside the 360-390 px card. */
+@media (max-width: 768px) {
+  .fc-calc-card {
+    padding: 16px !important;
+  }
+  .fc-type-tabs,
+  .fc-stepper-row,
+  .fc-freq-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .fc-stepper-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .fc-type-btn {
+    min-width: 0;
+    padding-inline: 4px !important;
+    font-size: 12px !important;
+  }
+  .fc-stepper-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-width: 0;
+    padding: 10px 8px !important;
+  }
+  .fc-stepper-controls {
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+  .fc-step-btn {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px;
+  }
+  .fc-step-val {
+    min-width: 22px !important;
+  }
+  .fc-freq-row {
+    gap: 4px !important;
+  }
+  .fc-freq-btn {
+    min-width: 0;
+    padding-inline: 4px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+  }
+  .fc-price-box {
+    gap: 8px 12px;
+    flex-wrap: wrap;
+  }
+  .fc-price-box > div:last-child {
+    margin-left: auto;
+  }
+  .fc-calc-header h3 {
+    font-size: 18px !important;
+  }
+  .fc-price-val {
+    font-size: clamp(24px, 8vw, 32px) !important;
+  }
+}
